@@ -78,6 +78,12 @@
 .peb-style ::before,
 .peb-style ::after { --tw-content: ""; }
 .peb-style a { color: inherit; text-decoration: inherit; }
+/* PrestaShop 9 underlines every link of a page (a:not(.btn), a:hover), in a
+   stylesheet loaded after this one and with the weight of the rule above: an
+   entry without a submenu, a bare link, came out underlined. */
+.side-bar.peb-style a,
+.side-bar.peb-style a:hover,
+.side-bar.peb-style a:focus { text-decoration: none; }
 .peb-style button { font-family: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-size: 100%; font-weight: inherit; line-height: inherit; color: inherit; margin: 0px; padding: 0px; }
 .peb-style button { text-transform: none; }
 .peb-style button,
