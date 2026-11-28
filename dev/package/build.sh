@@ -21,9 +21,11 @@ rm -rf "$DEST"
 mkdir -p "$DEST"
 git -C "$ROOT" archive "$REF" | tar -x -C "$DEST"
 if [ "$TARGET" = 9 ]; then
-  # Each of these is asked for only behind hasPrestaShop8Look().
+  # Each of these is asked for only behind hasPrestaShop8Look(). The icon
+  # font stays: menu.css and pages.css draw their icons with it on every
+  # version, and without it each icon is written out as its name.
   rm -f "$DEST/views/css/back.css" "$DEST/views/css/fonts.css" \
-    "$DEST"/views/fonts/*.woff2 "$DEST/views/fonts/LICENSE-IBM-Plex-Sans.txt"
+    "$DEST"/views/fonts/ibm-plex-sans-*.woff2 "$DEST/views/fonts/LICENSE-IBM-Plex-Sans.txt"
   FROM="'min' => '8.0.0'"
   grep -q "$FROM" "$DEST/ps_edition_basic.php" \
     || { echo "The versions the module declares are no longer written as expected" >&2; exit 1; }
@@ -34,4 +36,7 @@ composer dump-autoload --working-dir="$DEST" --no-dev --classmap-authoritative -
 # Every folder needs an index.php, the autoloader's included, or PrestaShop's
 # module validator refuses the zip.
 find "$DEST" -type d ! -exec test -e '{}/index.php' ';' -exec cp "$DEST/index.php" '{}/index.php' ';'
+# A stylesheet that asks for a file the folder does not hold gives a 404 on
+# the shop: checked here, so no build, whatever runs it, ships one.
+sh "$ROOT/dev/package/check-urls.sh" "$DEST"
 echo "$DEST"
