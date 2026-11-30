@@ -59,6 +59,24 @@ class AdminPsEditionBasicNotificationController extends ModuleAdminController
         return true;
     }
 
+    /**
+     * Makes PrestaShop 9 ask viewAccess() above.
+     *
+     * Its front controller only calls a page's own viewAccess() when the
+     * page also declares getTabSlug(): that is the method it looks for to
+     * know a page decides for itself. Without this one it read the right to
+     * view the hidden tab of this page, which nobody is given, and every
+     * employee but the SuperAdmin got a 403 instead of the order, the
+     * customer or the message a notification announces. The slug itself is
+     * PrestaShop's.
+     *
+     * @return string
+     */
+    public function getTabSlug()
+    {
+        return parent::getTabSlug();
+    }
+
     public function postProcess()
     {
         $target = $this->target();
