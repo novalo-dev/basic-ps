@@ -226,3 +226,19 @@
 #peb-side-bar.peb-collapsed .peb-side-bar__row {
   padding: .625rem 0 !important;
 }
+
+/*
+ * While the menu is open on a phone, the head of the page and its menu button
+ * stay above it, so the button closes it on every page. PrestaShop 9 draws the
+ * open menu over the button, and a legacy page (Statistics, a module's page)
+ * has no overlay to tap either: nothing closed the menu but leaving the page.
+ * On PrestaShop 9 the menu then starts under the head instead of behind it.
+ */
+body.mobile:has(.nav-bar.mobile-nav.expanded) #header_infos {
+  z-index: 2001 !important;
+}
+
+body.ps-bo-rebrand.mobile .nav-bar.mobile-nav {
+  top: var(--cdk-header-height, 3.25rem) !important;
+  height: auto !important;
+}
